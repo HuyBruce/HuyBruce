@@ -1,33 +1,33 @@
 # Pham Gia Huy
 
-AI Engineering Student working on Vietnamese language models, retrieval and QA evaluation, research agents, and on-device computer vision.
+I'm an IT student at HCMC University of Technology and Engineering, graduating in 2027. I build AI for Vietnamese text and documents, mostly with small models that fit on one laptop GPU. I like checking test data by hand and writing down what still fails.
 
-I enjoy turning ideas into working prototypes, evaluating them with evidence, and improving them through feedback.
+Looking for an AI engineering internship. [Portfolio](https://phamgiahuy-genai.netlify.app) · [LinkedIn](https://www.linkedin.com/in/huy-bruce/)
 
-## Focus
+## Reading Vietnamese receipts with a 2B model
 
-- Large language models and Vietnamese NLP
-- Retrieval-Augmented Generation and AI agents
-- Speech processing and speech synthesis
-- Local-first AI developer tools
+[**vlm-receipt-extraction**](https://github.com/HuyBruce/vlm-receipt-extraction) turns a photo of a receipt into seller, date, time and total. I fine-tuned Qwen3-VL-2B with LoRA in 25 minutes on an RTX 4060 laptop.
 
-## Selected Work
+<a href="https://github.com/HuyBruce/vlm-receipt-extraction#results">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/receipts-dark.svg">
+    <img src="assets/receipts-light.svg" alt="Of 100 test receipts, 62 stayed right after fine-tuning, 25 were fixed, 6 became wrong and 7 were still wrong. Fully correct receipts went from 68 to 87.">
+  </picture>
+</a>
 
-- [Vietnamese LM Pretraining](https://github.com/HuyBruce/vietnamese-lm-pretraining) - Team source snapshot: 109.5M-parameter model, corpus preparation and resumable PyTorch training; recorded run covers 1.89B training tokens.
-- [Vietnamese History QA](https://github.com/HuyBruce/vietnamese-history-qa) - PhoBERT extractive QA with E5 retrieval, source evidence and a 100-case fixed-context evaluation; custom MiniGPT experiments are reported separately.
-- [Anthropic Codebase Agent](https://github.com/HuyBruce/anthropic-codebase-agent) - Inspectable tool-calling agent with workspace-safe file tools and local SQLite memory.
-- [Research Agent RAG](https://github.com/HuyBruce/Research-agent-rag) - Planner, web/local retrieval and report-writing workflow with cited evidence and explicit fallback modes.
-- [On-Device AI Fitness Coach](https://github.com/HuyBruce/AIFitness1) - Fork of the team project, including contributions to pose counting, voice coaching, progression feedback and workout-session synchronization.
-- [Tiệm Udon Nắng](https://github.com/HuyBruce/tiem-udon-nang) - Restaurant simulation with cooking, inventory, local saves and offline-capable PWA builds.
-- [FruitLite Classification](https://github.com/HuyBruce/fruitlite-classification) - Lightweight CNN training and benchmark notebooks with recorded F1, model-size and CPU-latency results.
-- [FinalSpeech](https://github.com/HuyBruce/FinalSpeech) - Team speaker-identification pipeline with MFCC features, model comparison and a Gradio demo.
-- [Local-First Code Context](https://github.com/HuyBruce/local-first-code-context) - Adaptation of claude-context with local Ollama embeddings, Milvus retrieval and a Windows demo.
+I checked all 100 test labels by hand and found mistakes in 24 of them. Four of the six new errors come from one typo in the training labels, which the model learned and now repeats.
 
-## Technical Interests
+## More work
 
-`Python` `PyTorch` `Transformers` `RAG` `SQLite` `Ollama` `Milvus` `TypeScript` `Gradio` `Git`
+**[AgentContent](https://github.com/anhnam26/AgentContentVietnamese)**, team of two. A local Qwen3 4B agent researches the news, writes a script, checks each line against its source and renders the video. I led the news corpus and evaluation data, and reviewed the app through tests and three pull requests. The model approved 18 lines in one test; when we read them ourselves, 13 were fully supported.
 
-## Links
+**[Vietnamese language model](https://github.com/HuyBruce/vietnamese-lm-pretraining)**, team project. A 110M-parameter model trained from scratch on 1.89 billion tokens. I built the corpus pipeline: filtering, near-duplicate removal, masking of personal data and checks for benchmark overlap across 2.97 million articles.
 
-- Portfolio: https://phamgiahuy-genai.netlify.app
-- LinkedIn: https://www.linkedin.com/in/huy-bruce/
+**[Vietnamese history QA](https://github.com/HuyBruce/vietnamese-history-qa)** answers from retrieved passages and shows the one it used. PhoBERT gets 66% exact match on a 100-question benchmark, with the passage already provided.
+
+**[supabase-prelaunch-check](https://github.com/HuyBruce/supabase-prelaunch-check)** is a small command-line tool that looks for leaked keys and publicly readable tables before a Supabase app goes live.
+
+## Working on now
+
+- Finding wrong training labels in the receipt data, so the model stops learning typos.
+- Measuring how many false sentences an LLM fact-checker catches in Vietnamese news.
