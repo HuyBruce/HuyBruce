@@ -1,0 +1,35 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "base": {
+    "fields": {
+      "seller": "TẬP HOÁ BRUCE",
+      "date": "30/12/2026",
+      "time": "19:42",
+      "total": "128500"
+    },
+    "raw": "```json\n{\n  \"seller\": \"TẬP HOÁ BRUCE\",\n  \"date\": \"30/12/2026\",\n  \"time\": \"19:42\",\n  \"total\": 128500\n}\n```",
+    "confidence": {
+      "seller": 0.44655075669288635,
+      "date": 0.9999996423721313,
+      "time": 1.0,
+      "total": 0.924140989780426
+    },
+    "latency_s": 4.1
+  },
+  "fine_tuned": {
+    "fields": {
+      "seller": "TẬP HOÁ ĐƠN BRUCE",
+      "date": "30/12/2026",
+      "time": "19:42",
+      "total": "128500"
+    },
+    "raw": "{\"seller\": \"TẬP HOÁ ĐƠN BRUCE\", \"date\": \"30/12/2026\", \"time\": \"19:42\", \"total\": \"128500\"}",
+    "confidence": {
+      "seller": 0.8266621828079224,
+      "date": 0.990047812461853,
+      "time": 0.9973770380020142,
+      "total": 0.9971494078636169
+    },
+    "latency_s": 3.41
+  }
+}
